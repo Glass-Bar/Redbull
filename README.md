@@ -2,6 +2,7 @@
 
 A Google Maps turn-by-turn HUD bridge for Google Glass
 
+- AI slopped
 - Intercepts Android Google Maps navigation notifications on your phone
 - Streams incoming maneuvers (straight, left/right, roundabout, U-turn, arrival) over Bluetooth Classic RFCOMM
 - Targets XE 24 (API 19) on Glass + Android 8.0+ (API 26–35) on Phone
