@@ -3,28 +3,45 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/black"
-    android:padding="28dp">
+    android:padding="20dp">
 
     <com.ciube.glass.redbull.receiver.ManeuverView
         android:id="@+id/maneuver_view"
-        android:layout_width="176dp"
-        android:layout_height="176dp"
+        android:layout_width="132dp"
+        android:layout_height="132dp"
         android:layout_alignParentLeft="true"
         android:layout_centerVertical="true" />
 
-    <TextView
-        android:id="@+id/tv_distance"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
-        android:layout_marginLeft="28dp"
+        android:layout_marginLeft="20dp"
         android:layout_toRightOf="@id/maneuver_view"
-        android:ellipsize="end"
-        android:fontFamily="sans-serif-light"
-        android:maxLines="2"
-        android:text="Redbull"
-        android:textColor="@android:color/white"
-        android:textSize="60sp" />
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_distance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-light"
+            android:maxLines="1"
+            android:text="Redbull"
+            android:textColor="@android:color/white"
+            android:textSize="42sp" />
+
+        <TextView
+            android:id="@+id/tv_eta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="#8B949E"
+            android:textSize="18sp" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tv_setting_indicator"

@@ -161,10 +161,12 @@ public class RedbullService extends Service implements RedbullTransport.Listener
         if (!currentState.active) {
             views.setImageViewResource(R.id.lc_icon, R.drawable.ic_nav_50);
             views.setTextViewText(R.id.lc_distance, isConnected ? "Ready" : "Redbull");
+            views.setTextViewText(R.id.lc_eta, isConnected ? "Waiting for Maps" : "BT disconnected");
         } else {
             views.setImageViewResource(R.id.lc_icon, iconForManeuver(currentState.maneuver));
             views.setTextViewText(R.id.lc_distance,
                     TextUtils.isEmpty(currentState.distance) ? currentState.maneuver : currentState.distance);
+            views.setTextViewText(R.id.lc_eta, currentState.eta);
         }
 
         mLiveCard.setViews(views);

@@ -25,6 +25,7 @@ public class NavigationActivity extends Activity implements RedbullService.NavLi
     // Pre-cached views (zero inflation on updates)
     private ManeuverView maneuverView;
     private TextView tvDistance;
+    private TextView tvEta;
     private TextView tvStatus;
     private TextView tvSettingIndicator;
 
@@ -45,6 +46,7 @@ public class NavigationActivity extends Activity implements RedbullService.NavLi
 
         maneuverView = findViewById(R.id.maneuver_view);
         tvDistance = findViewById(R.id.tv_distance);
+        tvEta = findViewById(R.id.tv_eta);
         tvStatus = findViewById(R.id.tv_status);
         tvSettingIndicator = findViewById(R.id.tv_setting_indicator);
 
@@ -175,6 +177,7 @@ public class NavigationActivity extends Activity implements RedbullService.NavLi
             isNavigating = false;
             maneuverView.setManeuver("UNKNOWN", 0);
             tvDistance.setText(connected ? "Ready" : "Redbull");
+            tvEta.setText(connected ? "Waiting for Maps" : "BT disconnected");
             tvStatus.setText(connected ? "BT: OK" : "BT: OFF");
             return;
         }
@@ -183,6 +186,7 @@ public class NavigationActivity extends Activity implements RedbullService.NavLi
         hideSettingIndicator();
         maneuverView.setManeuver(state.maneuver, state.roundaboutExit);
         tvDistance.setText(TextUtils.isEmpty(state.distance) ? state.maneuver : state.distance);
+        tvEta.setText(state.eta);
         tvStatus.setText(connected ? "LIVE" : "BT: LOST");
     }
 }

@@ -88,10 +88,21 @@ public final class MapsNotificationParser {
             }
         }
 
-        String combined = (primaryLine + " " + secondaryLine + " " + bigText).trim();
-        NavInstruction.Maneuver maneuver = detectManeuver(combined);
+        // Detect maneuver from instruction/primary text first (avoiding subText ETA strings like "Arrivo 20:35")
+        NavInstruction.Maneuver maneuver = detectManeuver(instruction);
+        if (maneuver == NavInstruction.Maneuver.UNKNOWN && !TextUtils.isEmpty(primaryLine)) {
+            maneuver = detectManeuver(primaryLine);
+        }
+        if (maneuver == NavInstruction.Maneuver.UNKNOWN && !TextUtils.isEmpty(bigText)) {
+            maneuver = detectManeuver(bigText);
+        }
+        if (maneuver == NavInstruction.Maneuver.UNKNOWN && !TextUtils.isEmpty(text)) {
+            maneuver = detectManeuver(text);
+        }
+
+        String roundaboutSource = instruction + " " + primaryLine + " " + bigText;
         int roundaboutExit = (maneuver == NavInstruction.Maneuver.ROUNDABOUT)
-                ? extractRoundaboutExit(combined)
+                ? extractRoundaboutExit(roundaboutSource)
                 : 0;
 
         String eta = !TextUtils.isEmpty(subText) && !subText.equals(instruction)
@@ -114,22 +125,17 @@ public final class MapsNotificationParser {
         }
         String s = rawText.toLowerCase(Locale.ROOT);
 
-        // Roundabout / Rotary
+        // 1. Roundabout / Rotary
         if (containsAny(s, "roundabout", "rotary", "traffic circle", "rotonda", "rotatoria", "rond-point", "glorieta", "kreisverkehr")) {
             return NavInstruction.Maneuver.ROUNDABOUT;
         }
 
-        // U-turn
-        if (containsAny(s, "u-turn", "u turn", "make a u", "inversione", "inversion", "demi-tour", "cambio de sentido", "wenden")) {
+        // 2. U-turn
+        if (containsAny(s, "u-turn", "u turn", "make a u", "inversione", "demi-tour", "cambio de sentido", "wenden")) {
             return NavInstruction.Maneuver.U_TURN;
         }
 
-        // Arrived
-        if (containsAny(s, "arrived", "destination", "you have arrived", "sei arrivato", "destinazione", "arrivo")) {
-            return NavInstruction.Maneuver.ARRIVED;
-        }
-
-        // Sharp / Slight / Standard Left
+        // 3. Sharp / Slight / Standard Left
         if (containsAny(s, "sharp left", "svolta a sinistra stretta", "stretta a sinistra")) {
             return NavInstruction.Maneuver.SHARP_LEFT;
         }
@@ -140,7 +146,7 @@ public final class MapsNotificationParser {
             return NavInstruction.Maneuver.TURN_LEFT;
         }
 
-        // Sharp / Slight / Standard Right
+        // 4. Sharp / Slight / Standard Right
         if (containsAny(s, "sharp right", "svolta a destra stretta", "stretta a destra")) {
             return NavInstruction.Maneuver.SHARP_RIGHT;
         }
@@ -151,17 +157,22 @@ public final class MapsNotificationParser {
             return NavInstruction.Maneuver.TURN_RIGHT;
         }
 
-        // Exit / Merge
-        if (containsAny(s, "take exit", "take the exit", "exit ", "uscita", "prendi l'uscita", "ausfahrt")) {
+        // 5. Exit / Merge
+        if (containsAny(s, "take exit", "take the exit", "exit ", "prendi l'uscita", "uscita ", "ausfahrt")) {
             return NavInstruction.Maneuver.EXIT;
         }
         if (containsAny(s, "merge", "immettiti", "entra in")) {
             return NavInstruction.Maneuver.MERGE;
         }
 
-        // Straight / Continue / Head
-        if (containsAny(s, "continue", "go straight", "straight", "head ", "proceed", "prosegui", "dritto", "continua", "dirigiti", "tout droit", "geradeaus", "recto")) {
+        // 6. Straight / Continue / Head
+        if (containsAny(s, "continue", "go straight", "straight", "head ", "proceed", "prosegui", "dritto", "continua", "procedi", "dirigiti", "tout droit", "geradeaus", "recto")) {
             return NavInstruction.Maneuver.STRAIGHT;
+        }
+
+        // 7. Arrived (strict phrases only — never match bare "arrivo" from ETA strings)
+        if (containsAny(s, "you have arrived", "arrived at", "sei arrivato", "a destinazione", "destination is on", "la tua destinazione")) {
+            return NavInstruction.Maneuver.ARRIVED;
         }
 
         return NavInstruction.Maneuver.UNKNOWN;
