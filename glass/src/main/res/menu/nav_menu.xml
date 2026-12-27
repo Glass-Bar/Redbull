@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_reconnect"
+        android:title="Reconnect Phone" />
+    <item
+        android:id="@+id/action_toggle_screen"
+        android:title="Toggle Keep Screen On" />
+    <item
+        android:id="@+id/action_stop"
+        android:title="Stop Navigation" />
+</menu>

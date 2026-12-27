@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="com.google.android.glass.permission.DEVELOPMENT" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_nav_50"
+        android:label="@string/app_name"
+        android:theme="@style/GlassTheme">
+
+        <activity
+            android:name=".NavigationActivity"
+            android:icon="@drawable/ic_nav_50"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.glass.action.VOICE_TRIGGER" />
+            </intent-filter>
+            <meta-data
+                android:name="com.google.android.glass.VoiceTrigger"
+                android:resource="@xml/voice_trigger_nav" />
+        </activity>
+
+        <activity
+            android:name=".MenuActivity"
+            android:theme="@style/MenuTheme"
+            android:exported="false" />
+
+        <service
+            android:name=".RedbullService"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

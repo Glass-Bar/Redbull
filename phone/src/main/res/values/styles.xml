@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Redbull" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/redbull_primary</item>
+        <item name="colorPrimaryVariant">@color/redbull_primary_dark</item>
+        <item name="colorAccent">@color/redbull_accent</item>
+    </style>
+</resources>
