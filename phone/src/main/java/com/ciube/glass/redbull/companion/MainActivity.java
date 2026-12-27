@@ -16,6 +16,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import android.view.View;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +42,25 @@ public class MainActivity extends AppCompatActivity implements RedbullServerMana
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_main);
+
+        View rootView = findViewById(R.id.root_scroll);
+        final int baseLeft = rootView.getPaddingLeft();
+        final int baseTop = rootView.getPaddingTop();
+        final int baseRight = rootView.getPaddingRight();
+        final int baseBottom = rootView.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, insets) -> {
+            Insets bars = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(
+                    baseLeft + bars.left,
+                    baseTop + bars.top,
+                    baseRight + bars.right,
+                    baseBottom + bars.bottom
+            );
+            return insets;
+        });
 
         serverManager = RedbullServerManager.getInstance(this);
 

@@ -7,61 +7,49 @@
 
     <com.ciube.glass.redbull.receiver.ManeuverView
         android:id="@+id/maneuver_view"
-        android:layout_width="160dp"
-        android:layout_height="160dp"
+        android:layout_width="176dp"
+        android:layout_height="176dp"
         android:layout_alignParentLeft="true"
         android:layout_centerVertical="true" />
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/tv_distance"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
-        android:layout_marginLeft="24dp"
+        android:layout_marginLeft="28dp"
         android:layout_toRightOf="@id/maneuver_view"
-        android:orientation="vertical">
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-light"
+        android:maxLines="2"
+        android:text="Redbull"
+        android:textColor="@android:color/white"
+        android:textSize="60sp" />
 
-        <TextView
-            android:id="@+id/tv_distance"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-light"
-            android:maxLines="1"
-            android:text="Redbull"
-            android:textColor="@android:color/white"
-            android:textSize="54sp" />
-
-        <TextView
-            android:id="@+id/tv_instruction"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-condensed"
-            android:maxLines="2"
-            android:text="Connecting to phone..."
-            android:textColor="#E6EDF3"
-            android:textSize="26sp" />
-
-        <TextView
-            android:id="@+id/tv_eta"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text=""
-            android:textColor="#8B949E"
-            android:textSize="20sp" />
-    </LinearLayout>
+    <TextView
+        android:id="@+id/tv_setting_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:background="#1A222B"
+        android:paddingLeft="10dp"
+        android:paddingTop="4dp"
+        android:paddingRight="10dp"
+        android:paddingBottom="4dp"
+        android:text="Always On: ON"
+        android:textColor="#3DDC84"
+        android:textSize="13sp"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/tv_status"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
         android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
         android:text="BT: OFF"
         android:textColor="#4DA3FF"
-        android:textSize="16sp" />
+        android:textSize="11sp" />
 
 </RelativeLayout>
